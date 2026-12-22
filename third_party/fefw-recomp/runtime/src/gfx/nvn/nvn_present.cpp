@@ -201,13 +201,7 @@ void present_on_render_thread(Window* w, int index, bool again) {
         const bool crop_is_whole = (crop[2] <= 0 || crop[3] <= 0 ||
                                     (crop[0] == 0 && crop[1] == 0 &&
                                      static_cast<uint32_t>(crop[2]) >= e.width && static_cast<uint32_t>(crop[3]) >= e.height));
-        // On the handheld non-16:9 path the guest rebuilds a 720p picture but leaves
-        // the original 1080p window crop on its 4K surface. Presenting the unused
-        // border exposes stale loading frames. Preserve intentional subrectangles.
-        const bool stale_display_crop = gvi.base_w == 1280 && gvi.base_h == 720 &&
-                                        e.width == 3840 && e.height == 2160 &&
-                                        crop[0] == 0 && crop[1] == 0 && crop[2] == 1920 && crop[3] == 1080;
-        if (gvi.apply_present_crop && (crop_is_whole || stale_display_crop) && gvi.base_w > 0 && gvi.base_h > 0 &&
+        if (gvi.apply_present_crop && crop_is_whole && gvi.base_w > 0 && gvi.base_h > 0 &&
             (gvi.base_w < e.width || gvi.base_h < e.height)) {
             crop[0] = 0;
             crop[1] = 0;

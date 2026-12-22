@@ -654,7 +654,3 @@ git log --oneline 6f1d964..HEAD -- third_party/fefw-recomp
 ## retain contact shadows behind character blockers
 
 - Use bounded character thickness for point-light contact shadows on scene surfaces. Regenerate the contact-shadow shader.
-
-## 2026-12-20 - Handheld presentation (#250)
-
-- `runtime/src/gfx/nvn/nvn_present.cpp` uses the active 720p viewport when the guest leaves a 1080p crop on the 4K presentation surface after rebuilding in handheld mode.
